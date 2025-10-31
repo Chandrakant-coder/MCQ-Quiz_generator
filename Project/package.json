@@ -1,0 +1,53 @@
+{
+  "name": "exam-prep-chatbot",
+  "version": "1.0.0",
+  "description": "A chatbot that helps students prepare for ESE and MSE exams by generating questions from uploaded materials",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
+    "backend": "node backend-server.cjs"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "firebase": "^12.1.0",
+    "lucide-react": "^0.294.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-icons": "^4.12.0",
+    "react-router-dom": "^6.30.1",
+    "express": "^4.18.2",
+    "multer": "^1.4.5-lts.1",
+    "cors": "^2.8.5",
+    "pdf-parse": "^1.1.1",
+    "mammoth": "^1.6.0",
+    "@google/generative-ai": "^0.2.1",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.37",
+    "@types/react-dom": "^18.2.15",
+    "@vitejs/plugin-react": "^4.1.1",
+    "autoprefixer": "^10.4.16",
+    "eslint": "^8.53.0",
+    "eslint-plugin-react": "^7.33.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.4",
+    "postcss": "^8.4.31",
+    "tailwindcss": "^3.3.5",
+    "vite": "^4.5.0"
+  },
+  "keywords": [
+    "chatbot",
+    "exam-preparation",
+    "ese",
+    "mse",
+    "react",
+    "tailwind"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}

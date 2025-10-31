@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Frontend-Backend Connection</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+        button { padding: 10px 20px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 3px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        #fileInput { margin: 10px 0; }
+        pre { background: #f8f9fa; padding: 10px; border-radius: 3px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>MCQGen Frontend-Backend Connection Test</h1>
+    
+    <div class="test-section">
+        <h3>1. Health Check Test</h3>
+        <button onclick="testHealthCheck()">Test Health Check</button>
+        <div id="healthResult"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>2. File Upload Test</h3>
+        <input type="file" id="fileInput" accept=".pdf,.txt">
+        <br>
+        <button onclick="testFileUpload()">Test File Upload</button>
+        <div id="uploadResult"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>3. Quiz Submit Test</h3>
+        <button onclick="testQuizSubmit()" id="submitBtn" disabled>Test Quiz Submit (Upload file first)</button>
+        <div id="submitResult"></div>
+    </div>
+
+    <script>
+        let currentSessionId = null;
+        let currentQuestions = [];
+
+        async function testHealthCheck() {
+            const resultDiv = document.getElementById('healthResult');
+            resultDiv.innerHTML = '<p>Testing health check...</p>';
+            
+            try {
+                const response = await fetch('http://localhost:8000/health');
+                const data = await response.json();
+                
+                resultDiv.innerHTML = `
+                    <div class="success">
+                        <h4>✅ Health Check Successful</h4>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    </div>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="error">
+                        <h4>❌ Health Check Failed</h4>
+                        <p>Error: ${error.message}</p>
+                        <p>Make sure the backend server is running on http://localhost:8000</p>
+                    </div>
+                `;
+            }
+        }
+
+        async function testFileUpload() {
+            const fileInput = document.getElementById('fileInput');
+            const resultDiv = document.getElementById('uploadResult');
+            
+            if (!fileInput.files[0]) {
+                resultDiv.innerHTML = '<div class="error"><p>Please select a file first</p></div>';
+                return;
+            }
+
+            const file = fileInput.files[0];
+            resultDiv.innerHTML = '<p>Uploading file and generating MCQs...</p>';
+
+            try {
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('mcq_count', '3');
+                formData.append('subject', 'Test Subject');
+                formData.append('tone', 'Simple');
+
+                const response = await fetch('http://localhost:8000/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const data = await response.json();
+                currentSessionId = data.session_id;
+                currentQuestions = data.questions;
+
+                resultDiv.innerHTML = `
+                    <div class="success">
+                        <h4>✅ File Upload Successful</h4>
+                        <p><strong>Session ID:</strong> ${data.session_id}</p>
+                        <p><strong>Questions Generated:</strong> ${data.total_questions}</p>
+                        <h5>Sample Question:</h5>
+                        <pre>${JSON.stringify(data.questions[0], null, 2)}</pre>
+                    </div>
+                `;
+
+                // Enable submit test button
+                document.getElementById('submitBtn').disabled = false;
+
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="error">
+                        <h4>❌ File Upload Failed</h4>
+                        <p>Error: ${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+
+        async function testQuizSubmit() {
+            const resultDiv = document.getElementById('submitResult');
+            
+            if (!currentSessionId || !currentQuestions.length) {
+                resultDiv.innerHTML = '<div class="error"><p>Please upload a file first</p></div>';
+                return;
+            }
+
+            resultDiv.innerHTML = '<p>Submitting quiz answers...</p>';
+
+            try {
+                // Create sample answers (just pick first option for each question)
+                const answers = {};
+                currentQuestions.forEach(q => {
+                    answers[q.id] = q.options[0]; // Pick first option
+                });
+
+                const response = await fetch('http://localhost:8000/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        session_id: currentSessionId,
+                        answers: answers
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const data = await response.json();
+
+                resultDiv.innerHTML = `
+                    <div class="success">
+                        <h4>✅ Quiz Submit Successful</h4>
+                        <p><strong>Score:</strong> ${data.score}/${data.total_questions} (${data.percentage}%)</p>
+                        <h5>Detailed Results:</h5>
+                        <pre>${JSON.stringify(data.detailed_results, null, 2)}</pre>
+                    </div>
+                `;
+
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="error">
+                        <h4>❌ Quiz Submit Failed</h4>
+                        <p>Error: ${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Test health check on page load
+        window.onload = function() {
+            testHealthCheck();
+        };
+    </script>
+</body>
+</html>

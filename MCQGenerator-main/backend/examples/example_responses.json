@@ -1,0 +1,163 @@
+{
+    "upload_endpoint_response": {
+        "questions": [
+            {
+                "id": "1",
+                "question": "What is the primary function of a CPU in a computer system?",
+                "options": [
+                    "To store data permanently",
+                    "To execute instructions and perform calculations",
+                    "To display graphics on the screen",
+                    "To connect to the internet"
+                ],
+                "correct_answer": "To execute instructions and perform calculations"
+            },
+            {
+                "id": "2",
+                "question": "Which programming language is known for its use in web development?",
+                "options": [
+                    "Assembly",
+                    "COBOL",
+                    "JavaScript",
+                    "FORTRAN"
+                ],
+                "correct_answer": "JavaScript"
+            },
+            {
+                "id": "3",
+                "question": "What does RAM stand for in computer terminology?",
+                "options": [
+                    "Random Access Memory",
+                    "Read Access Memory",
+                    "Rapid Application Memory",
+                    "Remote Access Module"
+                ],
+                "correct_answer": "Random Access Memory"
+            },
+            {
+                "id": "4",
+                "question": "Which of the following is a relational database management system?",
+                "options": [
+                    "MongoDB",
+                    "Redis",
+                    "MySQL",
+                    "Elasticsearch"
+                ],
+                "correct_answer": "MySQL"
+            },
+            {
+                "id": "5",
+                "question": "What is the purpose of version control systems like Git?",
+                "options": [
+                    "To compile source code",
+                    "To track changes in files and coordinate work",
+                    "To debug applications",
+                    "To deploy applications to production"
+                ],
+                "correct_answer": "To track changes in files and coordinate work"
+            }
+        ],
+        "session_id": "550e8400-e29b-41d4-a716-446655440000",
+        "total_questions": 5
+    },
+    "submit_endpoint_response": {
+        "score": 4,
+        "total_questions": 5,
+        "percentage": 80.0,
+        "correct_answers": {
+            "1": "To execute instructions and perform calculations",
+            "2": "JavaScript",
+            "3": "Random Access Memory",
+            "4": "MySQL",
+            "5": "To track changes in files and coordinate work"
+        },
+        "user_answers": {
+            "1": "To execute instructions and perform calculations",
+            "2": "JavaScript",
+            "3": "Random Access Memory",
+            "4": "MongoDB",
+            "5": "To track changes in files and coordinate work"
+        },
+        "detailed_results": [
+            {
+                "question_id": "1",
+                "question": "What is the primary function of a CPU in a computer system?",
+                "user_answer": "To execute instructions and perform calculations",
+                "correct_answer": "To execute instructions and perform calculations",
+                "is_correct": true,
+                "options": [
+                    "To store data permanently",
+                    "To execute instructions and perform calculations",
+                    "To display graphics on the screen",
+                    "To connect to the internet"
+                ]
+            },
+            {
+                "question_id": "2",
+                "question": "Which programming language is known for its use in web development?",
+                "user_answer": "JavaScript",
+                "correct_answer": "JavaScript",
+                "is_correct": true,
+                "options": [
+                    "Assembly",
+                    "COBOL",
+                    "JavaScript",
+                    "FORTRAN"
+                ]
+            },
+            {
+                "question_id": "3",
+                "question": "What does RAM stand for in computer terminology?",
+                "user_answer": "Random Access Memory",
+                "correct_answer": "Random Access Memory",
+                "is_correct": true,
+                "options": [
+                    "Random Access Memory",
+                    "Read Access Memory",
+                    "Rapid Application Memory",
+                    "Remote Access Module"
+                ]
+            },
+            {
+                "question_id": "4",
+                "question": "Which of the following is a relational database management system?",
+                "user_answer": "MongoDB",
+                "correct_answer": "MySQL",
+                "is_correct": false,
+                "options": [
+                    "MongoDB",
+                    "Redis",
+                    "MySQL",
+                    "Elasticsearch"
+                ]
+            },
+            {
+                "question_id": "5",
+                "question": "What is the purpose of version control systems like Git?",
+                "user_answer": "To track changes in files and coordinate work",
+                "correct_answer": "To track changes in files and coordinate work",
+                "is_correct": true,
+                "options": [
+                    "To compile source code",
+                    "To track changes in files and coordinate work",
+                    "To debug applications",
+                    "To deploy applications to production"
+                ]
+            }
+        ]
+    },
+    "health_check_response": {
+        "status": "healthy",
+        "timestamp": "2024-01-15T10:30:00.000Z",
+        "gemini_api_configured": true,
+        "active_sessions": 3
+    },
+    "session_info_response": {
+        "session_id": "550e8400-e29b-41d4-a716-446655440000",
+        "total_questions": 5,
+        "subject": "Computer Science",
+        "tone": "Simple",
+        "created_at": "2024-01-15T10:25:00.000Z",
+        "review": "The quiz questions are well-structured and appropriate for beginners. Clear language and relevant examples make them accessible to students."
+    }
+}
